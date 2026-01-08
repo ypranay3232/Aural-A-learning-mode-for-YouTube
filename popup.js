@@ -1,0 +1,9 @@
+const toggle = document.getElementById('toggle');
+
+chrome.storage.local.get(['enabled'], res => {
+  toggle.checked = res.enabled ?? true;
+});
+
+toggle.addEventListener('change', () => {
+  chrome.storage.local.set({ enabled: toggle.checked });
+});
